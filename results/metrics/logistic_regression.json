@@ -1,31 +1,66 @@
 {
+  "splits": {
+    "train": {
+      "rows": 70000,
+      "label_counts": {
+        "1": 35000,
+        "0": 35000
+      },
+      "sample_ids_sha256": "b9807bfc70a21e83128f2b898beaab7126d028121ea8b867dd102831d1007739"
+    },
+    "validation": {
+      "rows": 15000,
+      "label_counts": {
+        "1": 7500,
+        "0": 7500
+      },
+      "sample_ids_sha256": "d96688a89219533429a0f244fd69977b597a05f5eede8fb0d5138ebb74bfd128"
+    },
+    "test": {
+      "rows": 15000,
+      "label_counts": {
+        "0": 7500,
+        "1": 7500
+      },
+      "sample_ids_sha256": "0e9ad977d187a9351e424ef30dde4ea8ccc6f41a78b39951b587647beb1b6741"
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "cpu": "Apple M4 Pro",
+    "architecture": "arm64",
+    "os": "macOS-15.1.1-arm64-arm-64bit",
+    "python": "3.9.6",
+    "scikit_learn": "1.6.1",
+    "timing_scope": "TF-IDF training fit_transform plus selected classifier fit. Excludes validation and other C trials."
+  },
   "training": {
     "rows": 70000,
     "selected_C": 1.0,
     "accuracy": 0.7484571428571428,
-    "tfidf_fit_seconds": 0.28431891600000014,
-    "training_seconds": 0.7853896659999999,
+    "tfidf_fit_seconds": 0.304137083,
+    "training_seconds": 0.6070519579999999,
     "trials": [
       {
         "C": 0.1,
         "training_accuracy": 0.6913714285714285,
         "validation_accuracy": 0.6737333333333333,
         "validation_f1": 0.6506282124500286,
-        "classifier_fit_seconds": 0.14290008300000023
+        "classifier_fit_seconds": 0.2949975
       },
       {
         "C": 1.0,
         "training_accuracy": 0.7484571428571428,
         "validation_accuracy": 0.6754,
         "validation_f1": 0.6646001239925604,
-        "classifier_fit_seconds": 0.5010707499999998
+        "classifier_fit_seconds": 0.3029148749999999
       },
       {
         "C": 10.0,
         "training_accuracy": 0.7931,
         "validation_accuracy": 0.6625333333333333,
         "validation_f1": 0.6581577525661805,
-        "classifier_fit_seconds": 0.6621678329999998
+        "classifier_fit_seconds": 0.559555792
       }
     ]
   },
