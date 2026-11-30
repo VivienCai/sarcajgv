@@ -228,6 +228,9 @@ data/*.zip
 data/raw/
 data/processed/
 
+# LSTM development-only fixtures, logs, predictions, and checkpoints
+/results/lstm_smoke/
+
 # Trained models
 *.pkl
 *.joblib
