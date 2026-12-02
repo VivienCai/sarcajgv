@@ -6,7 +6,8 @@
         "1": 35000,
         "0": 35000
       },
-      "sample_ids_sha256": "b9807bfc70a21e83128f2b898beaab7126d028121ea8b867dd102831d1007739"
+      "sample_ids_sha256": "b9807bfc70a21e83128f2b898beaab7126d028121ea8b867dd102831d1007739",
+      "sample_id_labels_sha256": "83b7d80a3b39deb8c80c847d596eb86be5609db39a5785f6cbc15ae88add9ab9"
     },
     "validation": {
       "rows": 15000,
@@ -14,7 +15,8 @@
         "1": 7500,
         "0": 7500
       },
-      "sample_ids_sha256": "d96688a89219533429a0f244fd69977b597a05f5eede8fb0d5138ebb74bfd128"
+      "sample_ids_sha256": "d96688a89219533429a0f244fd69977b597a05f5eede8fb0d5138ebb74bfd128",
+      "sample_id_labels_sha256": "4fa13739a97a5cf7241a7fc9b31e95bfdd5a3e67c9a865c94e6880c7df83da4e"
     },
     "test": {
       "rows": 15000,
@@ -22,8 +24,13 @@
         "0": 7500,
         "1": 7500
       },
-      "sample_ids_sha256": "0e9ad977d187a9351e424ef30dde4ea8ccc6f41a78b39951b587647beb1b6741"
+      "sample_ids_sha256": "0e9ad977d187a9351e424ef30dde4ea8ccc6f41a78b39951b587647beb1b6741",
+      "sample_id_labels_sha256": "74d0a3bb974cb6da8efdbd51aa9f726683a83a10e7d2771427ad7667f123b923"
     }
+  },
+  "label_fingerprint_provenance": {
+    "source": "Shared splits regenerated with preprocessing revision 528d0d9, matching the original Logistic Regression ID hashes and the saved official LSTM input file hashes (run 45cae0ba8d3ec00d).",
+    "scope": "Backfilled benchmark reference; original Logistic Regression per-sample labels or predictions were not independently verified. Published Logistic Regression scores are unchanged."
   },
   "environment": {
     "device": "CPU",
