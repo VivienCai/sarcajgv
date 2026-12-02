@@ -1,6 +1,21 @@
 # Running the SARCAJGV LSTM
 
-**Official results are pending.** The checked-in notebook defaults to a short smoke test. Do not use smoke scores in the report.
+## Official results
+
+Run `45cae0ba8d3ec00d` completed on an Apple M5 CPU (Python 3.12.16, TensorFlow 2.21.0, Keras 3.15.1, seed 522). All three SARC split fingerprints match the Logistic Regression run. The test comparison below uses the same 15,000 comments, label 1 as the positive class, and a 0.5 decision threshold.
+
+| Held-out test metric | LSTM | Logistic Regression |
+|---|---:|---:|
+| Accuracy | 69.02% | 67.21% |
+| Sarcasm precision | 71.92% | 68.45% |
+| Sarcasm recall | 62.40% | 63.84% |
+| Sarcasm F1 | 0.6682 | 0.6606 |
+
+The LSTM made 380 fewer false positives and 108 more false negatives. Its F1 was 0.0076 higher on this split. This is a single-seed comparison; statistical significance was not tested.
+
+Of the seven configurations, the 32-unit LSTM with dropout 0.3 and Adam learning rate 0.001 had the highest validation F1 (0.6659). Its training and validation accuracies were 75.92% and 69.05% at the restored checkpoint. Training loss fell while validation loss rose after epoch 1, consistent with overfitting; early stopping restored epoch 1 after four epochs. The model had 2,580,641 trainable parameters. The selected fit took 31.07 s, or 34.75 s including shared text preparation; all seven fits totaled 380.03 s.
+
+Start with the [confusion matrix](../results/figures/lstm_test_confusion_matrix.png), [loss curves](../results/figures/lstm_learning_loss.png), and [validation F1 sweep](../results/figures/lstm_hyperparameters_validation_f1.png). The [metrics JSON](../results/metrics/lstm.json) includes the data fingerprints and error groups; the [trial CSV](../results/metrics/lstm_experiments.csv) includes every configuration. The notebook defaults to smoke mode; those outputs are separate and should not be used in the report.
 
 ## Local verification (Mac / VS Code)
 
@@ -21,6 +36,8 @@ python -m ipykernel install --user --name sarcajgv-lstm --display-name 'Python 3
 ```
 
 Run all cells with `SMOKE_TEST = True`. The notebook uses balanced slices of local `train.csv` and `validation.csv` if both are present, or generates a labeled synthetic CSV fixture if neither is present. It does not open the team's test CSV during a smoke run. All smoke outputs go under ignored `results/lstm_smoke/`.
+
+To reproduce the official run locally, use the verified splits below, set `SMOKE_TEST = False` and `ALLOW_FULL_CPU = True`, and run all cells using the same kernel. Colab is optional. To keep the published local results intact during another run, set `SARCAJGV_REPORT_ROOT` to a separate directory before the setup cell.
 
 ## Prepare and verify the shared splits
 
