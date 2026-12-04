@@ -16,6 +16,8 @@ from time import perf_counter
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 SEED = 522
 TFIDF_SETTINGS = {"max_features": 50_000, "min_df": 2}
+EXPECTED_ROWS = {"train": 70_000, "validation": 15_000}
+FINGERPRINT_KEYS = ("sample_ids_sha256", "sample_id_labels_sha256")
 
 
 @dataclass
@@ -36,7 +38,7 @@ class Split:
         }
 
 
-def read_split(path):
+def read_split(path, *, verify_comment_ids=False):
     split = Split([], [], [])
     seen_ids = set()
     seen_text = set()
@@ -51,6 +53,10 @@ def read_split(path):
             normalized = " ".join(comment.split()).casefold()
             if label not in {"0", "1"} or not normalized or not sample_id.strip():
                 raise ValueError(f"{path}:{reader.line_num}: invalid label, comment, or ID")
+            if verify_comment_ids:
+                expected_id = hashlib.sha256(comment.casefold().encode("utf-8")).hexdigest()
+                if sample_id != expected_id:
+                    raise ValueError(f"{path}:{reader.line_num}: sample_id does not match comment")
             if sample_id in seen_ids or normalized in seen_text:
                 raise ValueError(f"{path}:{reader.line_num}: duplicate ID or normalized comment")
             seen_ids.add(sample_id)
@@ -64,9 +70,9 @@ def read_split(path):
     return split
 
 
-def load_development_splits(data_dir):
-    train = read_split(data_dir / "train.csv")
-    validation = read_split(data_dir / "validation.csv")
+def load_development_splits(data_dir, *, verify_comment_ids=False):
+    train = read_split(data_dir / "train.csv", verify_comment_ids=verify_comment_ids)
+    validation = read_split(data_dir / "validation.csv", verify_comment_ids=verify_comment_ids)
     if not set(train.sample_ids).isdisjoint(validation.sample_ids):
         raise ValueError("Training and validation sample IDs overlap")
     train_text = {" ".join(comment.split()).casefold() for comment in train.comments}
@@ -110,23 +116,29 @@ def git_metadata():
     return {"commit": commit, "dirty": bool(status.strip())}
 
 
-def run_validation(data_dir, strength=1.0, max_iter=10_000, reference=None):
+def run_validation(data_dir, strength=1.0, max_iter=10_000, *, reference=None, development=False):
     import sklearn
     from sklearn.exceptions import ConvergenceWarning
     from sklearn.feature_extraction.text import TfidfVectorizer
     from sklearn.svm import LinearSVC
 
     start = perf_counter()
-    train, validation = load_development_splits(data_dir)
+    if (reference is None) != development:
+        raise ValueError("Choose a shared reference or explicitly enable development mode")
+    train, validation = load_development_splits(data_dir, verify_comment_ids=not development)
     split_summaries = {"train": train.summary(), "validation": validation.summary()}
     if reference is not None:
         for name, actual in split_summaries.items():
             expected = reference[name]
-            for key in ("sample_ids_sha256", "sample_id_labels_sha256"):
-                if key in expected and actual[key] != expected[key]:
+            for key in FINGERPRINT_KEYS:
+                if key not in expected:
+                    raise ValueError(f"{name}: shared reference is missing {key}")
+                if actual[key] != expected[key]:
                     raise ValueError(f"{name}: {key} does not match the shared reference")
-            if "sample_ids_sha256" not in expected:
-                raise ValueError(f"{name}: shared reference is missing sample_ids_sha256")
+        for name, actual in split_summaries.items():
+            per_class = EXPECTED_ROWS[name] // 2
+            if actual["class_counts"] != {0: per_class, 1: per_class}:
+                raise ValueError(f"{name}: official split requires {per_class:,} examples per class")
 
     vectorizer = TfidfVectorizer(**TFIDF_SETTINGS)
     vector_start = perf_counter()
@@ -167,13 +179,12 @@ def run_validation(data_dir, strength=1.0, max_iter=10_000, reference=None):
     tfidf_parameters["dtype"] = vectorizer.dtype.__name__
     return {
         "mode": "validation",
+        "dataset_verification": "unverified_development" if development else "verified",
         "data_dir": str(data_dir.resolve().relative_to(PROJECT_ROOT))
         if data_dir.resolve().is_relative_to(PROJECT_ROOT)
         else str(data_dir.resolve()),
         "verified_fingerprints": {
-            name: [key for key in ("sample_ids_sha256", "sample_id_labels_sha256")
-                   if reference is not None and key in reference[name]]
-            for name in split_summaries
+            name: [] if development else list(FINGERPRINT_KEYS) for name in split_summaries
         },
         "training": {**split_summaries["train"], **training_metrics},
         "validation": {**split_summaries["validation"], **validation_metrics},
@@ -214,7 +225,9 @@ def main():
     parser.add_argument("--output", type=Path)
     parser.add_argument("--c", type=float, default=1.0)
     parser.add_argument("--max-iter", type=int, default=10_000)
-    parser.add_argument("--reference", type=Path, help="Metrics JSON with shared split fingerprints")
+    dataset = parser.add_mutually_exclusive_group(required=True)
+    dataset.add_argument("--reference", type=Path, help="Metrics JSON with both shared fingerprints")
+    dataset.add_argument("--development", action="store_true", help="Use unverified development data")
     args = parser.parse_args()
     if not math.isfinite(args.c) or args.c <= 0 or args.max_iter < 1:
         parser.error("--c must be finite and positive, and --max-iter must be positive")
@@ -224,7 +237,9 @@ def main():
             json.loads(args.reference.read_text(encoding="utf-8"))["splits"]
             if args.reference else None
         )
-        result = run_validation(args.data_dir, args.c, args.max_iter, reference)
+        result = run_validation(
+            args.data_dir, args.c, args.max_iter, reference=reference, development=args.development
+        )
     except (KeyError, ModuleNotFoundError, OSError, ValueError) as exc:
         parser.exit(1, f"{exc}\n")
 

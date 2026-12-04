@@ -8,7 +8,7 @@ The linear SVM scores an input with \(f(x)=w^Tx+b\). The decision boundary is wh
 
 Use the team's prepared `train.csv` and `validation.csv` under `data/processed/`. If those files are unavailable, obtain the balanced SARC source and follow [the shared preprocessing notebook](00_data_preprocessing.ipynb) at revision `0d1d0cf`, with seed 522 and subset size 100,000. The validation runner opens only the training and validation CSVs.
 
-The runner accepts the merged logistic regression metrics as the split-membership reference. To verify labels as well, use the [updated reference JSON from PR #5](https://github.com/VivienCai/sarcajgv/blob/00f5347a47e388199a77665c4cfe18b1ca4c1c17/results/metrics/logistic_regression.json) as `--reference`. Jennifer [confirmed the label fingerprints against her original CSVs](https://github.com/VivienCai/sarcajgv/pull/5#pullrequestreview-6175399825).
+Official validation requires both the sample ID and ID–label fingerprints, checks that each ID matches the hash of its comment, and requires 35,000 examples per class in training and 7,500 per class in validation. The command below downloads the pinned label-aware reference from PR #5. Jennifer confirmed its label fingerprints against her original CSVs. [Fingerprint confirmation](https://github.com/VivienCai/sarcajgv/pull/5#pullrequestreview-6175399825)
 
 Run from the repository root with Python 3.9 or another interpreter compatible with the pinned dependency.
 
@@ -16,10 +16,15 @@ Run from the repository root with Python 3.9 or another interpreter compatible w
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements-logistic-regression.txt
 .venv/bin/python -B -m unittest discover -s tests -v
+mkdir -p data/processed
+curl -fsSL https://raw.githubusercontent.com/VivienCai/sarcajgv/00f5347a47e388199a77665c4cfe18b1ca4c1c17/results/metrics/logistic_regression.json \
+  -o data/processed/svm_reference.json
 .venv/bin/python -B notebooks/svm_experiments.py --c 1 \
-  --reference results/metrics/logistic_regression.json \
+  --reference data/processed/svm_reference.json \
   --output results/metrics/svm/baseline.json
 ```
+
+For synthetic fixtures or local debugging, pass `--development` in place of `--reference`. The metrics mark runs in this mode as unverified.
 
 ## Baseline results
 
