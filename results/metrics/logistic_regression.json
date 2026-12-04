@@ -3,18 +3,20 @@
     "train": {
       "rows": 70000,
       "label_counts": {
-        "1": 35000,
-        "0": 35000
+        "0": 35000,
+        "1": 35000
       },
-      "sample_ids_sha256": "b9807bfc70a21e83128f2b898beaab7126d028121ea8b867dd102831d1007739"
+      "sample_ids_sha256": "b9807bfc70a21e83128f2b898beaab7126d028121ea8b867dd102831d1007739",
+      "sample_id_labels_sha256": "83b7d80a3b39deb8c80c847d596eb86be5609db39a5785f6cbc15ae88add9ab9"
     },
     "validation": {
       "rows": 15000,
       "label_counts": {
-        "1": 7500,
-        "0": 7500
+        "0": 7500,
+        "1": 7500
       },
-      "sample_ids_sha256": "d96688a89219533429a0f244fd69977b597a05f5eede8fb0d5138ebb74bfd128"
+      "sample_ids_sha256": "d96688a89219533429a0f244fd69977b597a05f5eede8fb0d5138ebb74bfd128",
+      "sample_id_labels_sha256": "4fa13739a97a5cf7241a7fc9b31e95bfdd5a3e67c9a865c94e6880c7df83da4e"
     },
     "test": {
       "rows": 15000,
@@ -22,8 +24,14 @@
         "0": 7500,
         "1": 7500
       },
-      "sample_ids_sha256": "0e9ad977d187a9351e424ef30dde4ea8ccc6f41a78b39951b587647beb1b6741"
+      "sample_ids_sha256": "0e9ad977d187a9351e424ef30dde4ea8ccc6f41a78b39951b587647beb1b6741",
+      "sample_id_labels_sha256": "74d0a3bb974cb6da8efdbd51aa9f726683a83a10e7d2771427ad7667f123b923"
     }
+  },
+  "label_fingerprint_provenance": {
+    "source": "Shared splits regenerated with preprocessing revision 528d0d9, matching the original Logistic Regression ID hashes and the saved official LSTM input file hashes (run 45cae0ba8d3ec00d).",
+    "scope": "Jennifer confirmed all three sorted ID–label fingerprints against the original Logistic Regression CSVs. Published Logistic Regression scores are unchanged.",
+    "confirmation": "https://github.com/VivienCai/sarcajgv/pull/5#pullrequestreview-6175399825"
   },
   "environment": {
     "device": "CPU",
@@ -36,7 +44,7 @@
   },
   "training": {
     "rows": 70000,
-    "selected_C": 1.0,
+    "selected_C": 1,
     "accuracy": 0.7484571428571428,
     "tfidf_fit_seconds": 0.304137083,
     "training_seconds": 0.6070519579999999,
@@ -49,14 +57,14 @@
         "classifier_fit_seconds": 0.2949975
       },
       {
-        "C": 1.0,
+        "C": 1,
         "training_accuracy": 0.7484571428571428,
         "validation_accuracy": 0.6754,
         "validation_f1": 0.6646001239925604,
         "classifier_fit_seconds": 0.3029148749999999
       },
       {
-        "C": 10.0,
+        "C": 10,
         "training_accuracy": 0.7931,
         "validation_accuracy": 0.6625333333333333,
         "validation_f1": 0.6581577525661805,

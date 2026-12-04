@@ -1,0 +1,438 @@
+{
+  "status": "official_run_completed",
+  "run_id": "45cae0ba8d3ec00d",
+  "positive_label": 1,
+  "threshold": 0.5,
+  "seed": 522,
+  "splits": {
+    "train": {
+      "rows": 70000,
+      "label_counts": {
+        "0": 35000,
+        "1": 35000
+      },
+      "sample_ids_sha256": "b9807bfc70a21e83128f2b898beaab7126d028121ea8b867dd102831d1007739",
+      "sample_id_labels_sha256": "83b7d80a3b39deb8c80c847d596eb86be5609db39a5785f6cbc15ae88add9ab9"
+    },
+    "validation": {
+      "rows": 15000,
+      "label_counts": {
+        "0": 7500,
+        "1": 7500
+      },
+      "sample_ids_sha256": "d96688a89219533429a0f244fd69977b597a05f5eede8fb0d5138ebb74bfd128",
+      "sample_id_labels_sha256": "4fa13739a97a5cf7241a7fc9b31e95bfdd5a3e67c9a865c94e6880c7df83da4e"
+    },
+    "test": {
+      "rows": 15000,
+      "label_counts": {
+        "0": 7500,
+        "1": 7500
+      },
+      "sample_ids_sha256": "0e9ad977d187a9351e424ef30dde4ea8ccc6f41a78b39951b587647beb1b6741",
+      "sample_id_labels_sha256": "74d0a3bb974cb6da8efdbd51aa9f726683a83a10e7d2771427ad7667f123b923"
+    }
+  },
+  "dataset_verification": "all_three_match",
+  "training": {
+    "rows": 70000,
+    "selected_trial": "units_32",
+    "selected_config": {
+      "vocab_limit": 20000,
+      "length_percentile": 95,
+      "min_sequence_length": 16,
+      "max_sequence_length": 128,
+      "embedding_dim": 128,
+      "units": 32,
+      "dropout": 0.3,
+      "learning_rate": 0.001,
+      "batch_size": 128,
+      "max_epochs": 15,
+      "patience": 3
+    },
+    "accuracy": 0.7592,
+    "loss": 0.5181379899633333,
+    "classifier_fit_seconds": 31.0667580839945,
+    "tokenization_seconds": 3.686894041020423,
+    "training_seconds": 34.75365212501492,
+    "trainable_parameters": 2580641,
+    "epochs_completed": 4,
+    "best_epoch": 1,
+    "trials": [
+      {
+        "trial": "baseline",
+        "factor": "baseline",
+        "vocab_limit": 20000,
+        "length_percentile": 95,
+        "min_sequence_length": 16,
+        "max_sequence_length": 128,
+        "embedding_dim": 128,
+        "units": 64,
+        "dropout": 0.3,
+        "learning_rate": 0.001,
+        "batch_size": 128,
+        "max_epochs": 15,
+        "patience": 3,
+        "epochs_completed": 4,
+        "best_epoch": 1,
+        "training_loss": 0.5156848980996896,
+        "validation_loss": 0.5854595695027534,
+        "training_accuracy": 0.7591714285714286,
+        "validation_accuracy": 0.6892,
+        "validation_precision": 0.7221352536005009,
+        "validation_recall": 0.6150666666666667,
+        "validation_f1": 0.6643145161290323,
+        "classifier_fit_seconds": 47.15147387504112,
+        "trainable_parameters": 2609473
+      },
+      {
+        "trial": "units_32",
+        "factor": "units",
+        "vocab_limit": 20000,
+        "length_percentile": 95,
+        "min_sequence_length": 16,
+        "max_sequence_length": 128,
+        "embedding_dim": 128,
+        "units": 32,
+        "dropout": 0.3,
+        "learning_rate": 0.001,
+        "batch_size": 128,
+        "max_epochs": 15,
+        "patience": 3,
+        "epochs_completed": 4,
+        "best_epoch": 1,
+        "training_loss": 0.5181379899633333,
+        "validation_loss": 0.5876214016673994,
+        "training_accuracy": 0.7592,
+        "validation_accuracy": 0.6904666666666667,
+        "validation_precision": 0.7233776387802971,
+        "validation_recall": 0.6168,
+        "validation_f1": 0.6658510255487585,
+        "classifier_fit_seconds": 31.0667580839945,
+        "trainable_parameters": 2580641
+      },
+      {
+        "trial": "units_128",
+        "factor": "units",
+        "vocab_limit": 20000,
+        "length_percentile": 95,
+        "min_sequence_length": 16,
+        "max_sequence_length": 128,
+        "embedding_dim": 128,
+        "units": 128,
+        "dropout": 0.3,
+        "learning_rate": 0.001,
+        "batch_size": 128,
+        "max_epochs": 15,
+        "patience": 3,
+        "epochs_completed": 4,
+        "best_epoch": 1,
+        "training_loss": 0.5121737191359538,
+        "validation_loss": 0.5853167402747048,
+        "training_accuracy": 0.7614142857142857,
+        "validation_accuracy": 0.6881333333333334,
+        "validation_precision": 0.7248963978323238,
+        "validation_recall": 0.6064,
+        "validation_f1": 0.6603746188471032,
+        "classifier_fit_seconds": 71.13903000002028,
+        "trainable_parameters": 2691713
+      },
+      {
+        "trial": "dropout_0.0",
+        "factor": "dropout",
+        "vocab_limit": 20000,
+        "length_percentile": 95,
+        "min_sequence_length": 16,
+        "max_sequence_length": 128,
+        "embedding_dim": 128,
+        "units": 64,
+        "dropout": 0,
+        "learning_rate": 0.001,
+        "batch_size": 128,
+        "max_epochs": 15,
+        "patience": 3,
+        "epochs_completed": 4,
+        "best_epoch": 1,
+        "training_loss": 0.5131193821402873,
+        "validation_loss": 0.5852788432066969,
+        "training_accuracy": 0.7630571428571429,
+        "validation_accuracy": 0.6899333333333333,
+        "validation_precision": 0.7265065988233423,
+        "validation_recall": 0.6092,
+        "validation_f1": 0.6627021538907825,
+        "classifier_fit_seconds": 55.96108300000196,
+        "trainable_parameters": 2609473
+      },
+      {
+        "trial": "dropout_0.5",
+        "factor": "dropout",
+        "vocab_limit": 20000,
+        "length_percentile": 95,
+        "min_sequence_length": 16,
+        "max_sequence_length": 128,
+        "embedding_dim": 128,
+        "units": 64,
+        "dropout": 0.5,
+        "learning_rate": 0.001,
+        "batch_size": 128,
+        "max_epochs": 15,
+        "patience": 3,
+        "epochs_completed": 4,
+        "best_epoch": 1,
+        "training_loss": 0.5172119513247071,
+        "validation_loss": 0.5858761568397599,
+        "training_accuracy": 0.7576714285714286,
+        "validation_accuracy": 0.6887333333333333,
+        "validation_precision": 0.7218999843235617,
+        "validation_recall": 0.614,
+        "validation_f1": 0.663592477844225,
+        "classifier_fit_seconds": 50.66948979196604,
+        "trainable_parameters": 2609473
+      },
+      {
+        "trial": "learning_rate_0.0001",
+        "factor": "learning_rate",
+        "vocab_limit": 20000,
+        "length_percentile": 95,
+        "min_sequence_length": 16,
+        "max_sequence_length": 128,
+        "embedding_dim": 128,
+        "units": 64,
+        "dropout": 0.3,
+        "learning_rate": 0.0001,
+        "batch_size": 128,
+        "max_epochs": 15,
+        "patience": 3,
+        "epochs_completed": 5,
+        "best_epoch": 2,
+        "training_loss": 0.5490832384301672,
+        "validation_loss": 0.5978581161665476,
+        "training_accuracy": 0.7311571428571428,
+        "validation_accuracy": 0.6816,
+        "validation_precision": 0.7007073386383731,
+        "validation_recall": 0.634,
+        "validation_f1": 0.6656866862662747,
+        "classifier_fit_seconds": 72.06911891704658,
+        "trainable_parameters": 2609473
+      },
+      {
+        "trial": "learning_rate_0.01",
+        "factor": "learning_rate",
+        "vocab_limit": 20000,
+        "length_percentile": 95,
+        "min_sequence_length": 16,
+        "max_sequence_length": 128,
+        "embedding_dim": 128,
+        "units": 64,
+        "dropout": 0.3,
+        "learning_rate": 0.01,
+        "batch_size": 128,
+        "max_epochs": 15,
+        "patience": 3,
+        "epochs_completed": 4,
+        "best_epoch": 1,
+        "training_loss": 0.5081483877874058,
+        "validation_loss": 0.5921414579514664,
+        "training_accuracy": 0.7584,
+        "validation_accuracy": 0.6828,
+        "validation_precision": 0.7406107406107406,
+        "validation_recall": 0.5626666666666666,
+        "validation_f1": 0.639490831944234,
+        "classifier_fit_seconds": 51.96976258303039,
+        "trainable_parameters": 2609473
+      }
+    ]
+  },
+  "validation": {
+    "rows": 15000,
+    "accuracy": 0.6904666666666667,
+    "precision": 0.7233776387802971,
+    "recall": 0.6168,
+    "f1": 0.6658510255487585,
+    "confusion_matrix": [
+      [
+        5731,
+        1769
+      ],
+      [
+        2874,
+        4626
+      ]
+    ],
+    "majority_accuracy": 0.5
+  },
+  "test": {
+    "rows": 15000,
+    "accuracy": 0.6902,
+    "precision": 0.719225449515906,
+    "recall": 0.624,
+    "f1": 0.6682373099164703,
+    "confusion_matrix": [
+      [
+        5673,
+        1827
+      ],
+      [
+        2820,
+        4680
+      ]
+    ],
+    "majority_accuracy": 0.5
+  },
+  "data": {
+    "source": "confirmed shared 100k CSVs",
+    "source_audit": {
+      "train": {
+        "rows": 70000,
+        "label_0": 35000,
+        "label_1": 35000,
+        "missing": 0,
+        "unique_ids": 70000
+      },
+      "validation": {
+        "rows": 15000,
+        "label_0": 7500,
+        "label_1": 7500,
+        "missing": 0,
+        "unique_ids": 15000
+      },
+      "test": {
+        "rows": 15000,
+        "label_0": 7500,
+        "label_1": 7500,
+        "missing": 0,
+        "unique_ids": 15000
+      }
+    },
+    "used_split_audit": {
+      "train": {
+        "rows": 70000,
+        "label_0": 35000,
+        "label_1": 35000,
+        "missing": 0,
+        "unique_ids": 70000
+      },
+      "validation": {
+        "rows": 15000,
+        "label_0": 7500,
+        "label_1": 7500,
+        "missing": 0,
+        "unique_ids": 15000
+      },
+      "test": {
+        "rows": 15000,
+        "label_0": 7500,
+        "label_1": 7500,
+        "missing": 0,
+        "unique_ids": 15000
+      }
+    },
+    "source_file_sha256": {
+      "train": "f2cbc3165f4629d3a10c4c5e7b6352cdb8f3463f5ef9046b2155cf7fc5b420b0",
+      "validation": "0939f53af1a851dff7979d68cec650449135091c59a4a005a39299a197aca8b4",
+      "test": "3f3963b9d38384d16886ee6a4f8a26960c50398ad675ffc1c26f02aa124e1f53"
+    },
+    "used_split_ids_sha256": {
+      "train": "b2799bcb4641a961a8e0f98199fb0df34fa956f28b2b943d62dd1f4df1c5231f",
+      "validation": "5c451ea895e70c24d40f0a862f541ad2510cf3072d6af6bc6c5bad9310524ff9",
+      "test": "b675b9a86b5020a5ebd1bd93bc8e77d02a50ecebd44d29be1d8197ad46b36205"
+    }
+  },
+  "representation": {
+    "sequence_length": 26,
+    "vocabulary_size": 20000,
+    "training_truncated_fraction": 0.04498571428571429
+  },
+  "error_analysis": {
+    "length_group": [
+      {
+        "length_group": "1–10",
+        "rows": 8791,
+        "errors": 2872,
+        "error_rate": 0.3266977591
+      },
+      {
+        "length_group": "11–25",
+        "rows": 5461,
+        "errors": 1604,
+        "error_rate": 0.2937190991
+      },
+      {
+        "length_group": "26–50",
+        "rows": 692,
+        "errors": 155,
+        "error_rate": 0.2239884393
+      },
+      {
+        "length_group": "51+",
+        "rows": 56,
+        "errors": 16,
+        "error_rate": 0.2857142857
+      }
+    ],
+    "truncated": [
+      {
+        "truncated": false,
+        "rows": 14338,
+        "errors": 4493,
+        "error_rate": 0.3133630911
+      },
+      {
+        "truncated": true,
+        "rows": 662,
+        "errors": 154,
+        "error_rate": 0.2326283988
+      }
+    ],
+    "oov_group": [
+      {
+        "oov_group": "None",
+        "rows": 4462,
+        "errors": 1352,
+        "error_rate": 0.3030031376
+      },
+      {
+        "oov_group": ">0–10%",
+        "rows": 2651,
+        "errors": 737,
+        "error_rate": 0.2780082988
+      },
+      {
+        "oov_group": ">10–30%",
+        "rows": 5519,
+        "errors": 1761,
+        "error_rate": 0.3190795434
+      },
+      {
+        "oov_group": ">30%",
+        "rows": 2368,
+        "errors": 797,
+        "error_rate": 0.3365709459
+      }
+    ]
+  },
+  "environment": {
+    "python": "3.12.16",
+    "platform": "macOS-26.6-arm64-arm-64bit",
+    "cpu": "arm",
+    "logical_cpu_count": 10,
+    "tensorflow_build": {
+      "is_cuda_build": false,
+      "is_rocm_build": false,
+      "is_tensorrt_build": false
+    },
+    "gpus": [],
+    "packages": {
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "matplotlib": "3.11.2",
+      "scikit-learn": "1.9.1"
+    }
+  },
+  "label_fingerprint_provenance": {
+    "source": "Backfilled from regenerated files matching the original LSTM run's recorded byte hashes; Jennifer confirmed the same label fingerprints against her original Logistic Regression CSVs.",
+    "confirmation": "https://github.com/VivienCai/sarcajgv/pull/5#pullrequestreview-6175399825"
+  }
+}
