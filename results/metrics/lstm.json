@@ -11,7 +11,8 @@
         "0": 35000,
         "1": 35000
       },
-      "sample_ids_sha256": "b9807bfc70a21e83128f2b898beaab7126d028121ea8b867dd102831d1007739"
+      "sample_ids_sha256": "b9807bfc70a21e83128f2b898beaab7126d028121ea8b867dd102831d1007739",
+      "sample_id_labels_sha256": "83b7d80a3b39deb8c80c847d596eb86be5609db39a5785f6cbc15ae88add9ab9"
     },
     "validation": {
       "rows": 15000,
@@ -19,7 +20,8 @@
         "0": 7500,
         "1": 7500
       },
-      "sample_ids_sha256": "d96688a89219533429a0f244fd69977b597a05f5eede8fb0d5138ebb74bfd128"
+      "sample_ids_sha256": "d96688a89219533429a0f244fd69977b597a05f5eede8fb0d5138ebb74bfd128",
+      "sample_id_labels_sha256": "4fa13739a97a5cf7241a7fc9b31e95bfdd5a3e67c9a865c94e6880c7df83da4e"
     },
     "test": {
       "rows": 15000,
@@ -27,7 +29,8 @@
         "0": 7500,
         "1": 7500
       },
-      "sample_ids_sha256": "0e9ad977d187a9351e424ef30dde4ea8ccc6f41a78b39951b587647beb1b6741"
+      "sample_ids_sha256": "0e9ad977d187a9351e424ef30dde4ea8ccc6f41a78b39951b587647beb1b6741",
+      "sample_id_labels_sha256": "74d0a3bb974cb6da8efdbd51aa9f726683a83a10e7d2771427ad7667f123b923"
     }
   },
   "dataset_verification": "all_three_match",
@@ -143,7 +146,7 @@
         "max_sequence_length": 128,
         "embedding_dim": 128,
         "units": 64,
-        "dropout": 0.0,
+        "dropout": 0,
         "learning_rate": 0.001,
         "batch_size": 128,
         "max_epochs": 15,
@@ -343,19 +346,19 @@
   "error_analysis": {
     "length_group": [
       {
-        "length_group": "1\u201310",
+        "length_group": "1–10",
         "rows": 8791,
         "errors": 2872,
         "error_rate": 0.3266977591
       },
       {
-        "length_group": "11\u201325",
+        "length_group": "11–25",
         "rows": 5461,
         "errors": 1604,
         "error_rate": 0.2937190991
       },
       {
-        "length_group": "26\u201350",
+        "length_group": "26–50",
         "rows": 692,
         "errors": 155,
         "error_rate": 0.2239884393
@@ -389,13 +392,13 @@
         "error_rate": 0.3030031376
       },
       {
-        "oov_group": ">0\u201310%",
+        "oov_group": ">0–10%",
         "rows": 2651,
         "errors": 737,
         "error_rate": 0.2780082988
       },
       {
-        "oov_group": ">10\u201330%",
+        "oov_group": ">10–30%",
         "rows": 5519,
         "errors": 1761,
         "error_rate": 0.3190795434
@@ -427,5 +430,9 @@
       "matplotlib": "3.11.2",
       "scikit-learn": "1.9.1"
     }
+  },
+  "label_fingerprint_provenance": {
+    "source": "Backfilled from regenerated files matching the original LSTM run's recorded byte hashes; Jennifer confirmed the same label fingerprints against her original Logistic Regression CSVs.",
+    "confirmation": "https://github.com/VivienCai/sarcajgv/pull/5#pullrequestreview-6175399825"
   }
 }
