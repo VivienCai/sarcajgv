@@ -15,7 +15,7 @@ Run from the repository root with Python 3.9 or another interpreter compatible w
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements-logistic-regression.txt
-.venv/bin/python -B -m unittest discover -s tests -v
+.venv/bin/python -B -m unittest discover -s tests -p test_svm_experiments.py -v
 mkdir -p data/processed
 curl -fsSL https://raw.githubusercontent.com/VivienCai/sarcajgv/00f5347a47e388199a77665c4cfe18b1ca4c1c17/results/metrics/logistic_regression.json \
   -o data/processed/svm_reference.json
@@ -35,4 +35,17 @@ For synthetic fixtures or local debugging, pass `--development` in place of `--r
 
 Both splits are 50% sarcastic. The saved run verified both ID membership and ID-to-label assignments against the team references. The model converged in 54 iterations with 19,441 TF-IDF features. The 13.05 percentage-point train–validation F1 gap motivates tuning regularization. Logistic regression's validation F1 was 66.46% on this split, 0.61 percentage points higher than this initial SVM.
 
-See [baseline.json](../results/metrics/svm/baseline.json) for fingerprints, configuration, confusion matrices, and timings. The regularization sweep and held-out evaluation are pending.
+See [baseline.json](../results/metrics/svm/baseline.json) for fingerprints, configuration, confusion matrices, and timings.
+
+## Regularization tuning and held-out results
+
+The sweep tested nine values of `C` from 0.001 to 10. The highest validation sarcasm F1 was 66.40% at `C=0.3`, up 0.55 percentage points from the `C=1` baseline. After selection, TF-IDF and the classifier were refit on the combined 85,000 training and validation comments. The refit scored 66.76% accuracy, 67.70% sarcasm precision, 64.09% sarcasm recall, and 65.85% sarcasm F1 on 15,000 held-out comments.
+
+Regenerate all three split CSVs with the pinned preprocessing notebook described above. The runner verifies all three splits against the sample ID and ID–label fingerprints in the committed logistic regression metrics. It also checks for cross-split overlap. The test fingerprints and full sweep are recorded in [tuning.json](../results/metrics/svm/tuning.json).
+
+```sh
+.venv/bin/python -B notebooks/svm_tuning.py \
+  --data-dir data/processed \
+  --reference results/metrics/logistic_regression.json \
+  --output results/metrics/svm/tuning.json
+```

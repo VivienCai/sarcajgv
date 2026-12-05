@@ -16,7 +16,7 @@ from time import perf_counter
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 SEED = 522
 TFIDF_SETTINGS = {"max_features": 50_000, "min_df": 2}
-EXPECTED_ROWS = {"train": 70_000, "validation": 15_000}
+EXPECTED_ROWS = {"train": 70_000, "validation": 15_000, "test": 15_000}
 FINGERPRINT_KEYS = ("sample_ids_sha256", "sample_id_labels_sha256")
 
 
@@ -116,6 +116,20 @@ def git_metadata():
     return {"commit": commit, "dirty": bool(status.strip())}
 
 
+def verify_reference(split_summaries, reference):
+    for name, actual in split_summaries.items():
+        expected = reference[name]
+        for key in FINGERPRINT_KEYS:
+            if key not in expected:
+                raise ValueError(f"{name}: shared reference is missing {key}")
+            if actual[key] != expected[key]:
+                raise ValueError(f"{name}: {key} does not match the shared reference")
+    for name, actual in split_summaries.items():
+        per_class = EXPECTED_ROWS[name] // 2
+        if actual["class_counts"] != {0: per_class, 1: per_class}:
+            raise ValueError(f"{name}: official split requires {per_class:,} examples per class")
+
+
 def run_validation(data_dir, strength=1.0, max_iter=10_000, *, reference=None, development=False):
     import sklearn
     from sklearn.exceptions import ConvergenceWarning
@@ -128,17 +142,7 @@ def run_validation(data_dir, strength=1.0, max_iter=10_000, *, reference=None, d
     train, validation = load_development_splits(data_dir, verify_comment_ids=not development)
     split_summaries = {"train": train.summary(), "validation": validation.summary()}
     if reference is not None:
-        for name, actual in split_summaries.items():
-            expected = reference[name]
-            for key in FINGERPRINT_KEYS:
-                if key not in expected:
-                    raise ValueError(f"{name}: shared reference is missing {key}")
-                if actual[key] != expected[key]:
-                    raise ValueError(f"{name}: {key} does not match the shared reference")
-        for name, actual in split_summaries.items():
-            per_class = EXPECTED_ROWS[name] // 2
-            if actual["class_counts"] != {0: per_class, 1: per_class}:
-                raise ValueError(f"{name}: official split requires {per_class:,} examples per class")
+        verify_reference(split_summaries, reference)
 
     vectorizer = TfidfVectorizer(**TFIDF_SETTINGS)
     vector_start = perf_counter()
