@@ -39,7 +39,14 @@ See [baseline.json](../results/metrics/svm/baseline.json) for fingerprints, conf
 
 ## Regularization tuning and held-out results
 
-The sweep tested nine values of `C` from 0.001 to 10. The highest validation sarcasm F1 was 66.40% at `C=0.3`, up 0.55 percentage points from the `C=1` baseline. After selection, TF-IDF and the classifier were refit on the combined 85,000 training and validation comments. The refit scored 66.76% accuracy, 67.70% sarcasm precision, 64.09% sarcasm recall, and 65.85% sarcasm F1 on 15,000 held-out comments.
+The sweep tested nine values of `C` from 0.001 to 10. The highest validation sarcasm F1 was 66.40% at `C=0.3`, up 0.55 percentage points from the `C=1` baseline. The primary result uses the same 70,000-comment training split as logistic regression and LSTM. Its training accuracy was 77.30%.
+
+| Model | Training rows | Test accuracy | Sarcasm precision | Sarcasm recall | Sarcasm F1 |
+|---|---:|---:|---:|---:|---:|
+| Primary SVM | 70,000 | 66.23% | 67.18% | 63.48% | 65.28% |
+| Supplementary train + validation refit | 85,000 | 66.76% | 67.70% | 64.09% | 65.85% |
+
+On an Apple M5 CPU, the primary model took 0.517 s to train, including 0.230 s for TF-IDF fitting, 0.224 s to transform the training comments, and 0.063 s to fit the selected classifier. These wall-clock timings exclude the rest of the sweep, validation transforms, evaluation, and file I/O. The metrics JSON records classifier fit time for every `C`.
 
 Regenerate all three split CSVs with the pinned preprocessing notebook described above. The runner verifies all three splits against the sample ID and ID–label fingerprints in the committed logistic regression metrics. It also checks for cross-split overlap. The test fingerprints and full sweep are recorded in [tuning.json](../results/metrics/svm/tuning.json).
 
@@ -47,5 +54,8 @@ Regenerate all three split CSVs with the pinned preprocessing notebook described
 .venv/bin/python -B notebooks/svm_tuning.py \
   --data-dir data/processed \
   --reference results/metrics/logistic_regression.json \
-  --output results/metrics/svm/tuning.json
+  --output results/metrics/svm/tuning.json \
+  --cpu "Your CPU model"
 ```
+
+The runner writes the primary model’s `validation.csv` and `test.csv` under the ignored `data/processed/svm_predictions/` directory. Join on `sample_id` for error analysis. Each row contains the true `label`, predicted class, and signed `decision_score` from `LinearSVC.decision_function`. Scores above zero favor label 1.

@@ -6,6 +6,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 
 RUNNER = Path(__file__).resolve().parents[1] / "notebooks" / "svm_experiments.py"
@@ -99,6 +100,37 @@ class ValidationSmokeTest(unittest.TestCase):
         result = self.run_cli("--reference", str(reference))
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("train: official split requires 35,000 examples per class", result.stderr)
+
+    def test_tuning_exports_train_only_predictions(self):
+        with patch.object(sys, "path", [str(RUNNER.parent), *sys.path]):
+            import svm_experiments
+            import svm_tuning
+
+        test_rows = [sample("literal held out", 0), sample("sarcasm held out", 1)]
+        self.write_split("test", test_rows)
+        counts = {"train": 4, "validation": 2, "test": 2}
+        reference = {
+            name: svm_experiments.read_split(self.data_dir / f"{name}.csv").summary()
+            for name in counts
+        }
+        predictions = self.data_dir / "predictions"
+        with patch.dict(svm_experiments.EXPECTED_ROWS, counts):
+            metrics = svm_tuning.run(self.data_dir, reference, predictions, "fixture CPU")
+
+        self.assertEqual(metrics["selected_c"], min(svm_tuning.C_VALUES))
+        self.assertEqual(metrics["training"]["rows"], 4)
+        self.assertEqual(metrics["training"]["accuracy"], 1.0)
+        self.assertEqual(metrics["test"]["f1"], 1.0)
+        self.assertEqual(metrics["supplementary_train_validation_refit"]["training_rows"], 6)
+        self.assertEqual(len(metrics["validation_trials"]), len(svm_tuning.C_VALUES))
+        for name, rows in (("validation", self.validation), ("test", test_rows)):
+            with (predictions / f"{name}.csv").open(newline="") as source:
+                exported = list(csv.DictReader(source))
+            self.assertEqual([row["sample_id"] for row in exported], [row[2] for row in rows])
+            for actual, (_, label, _) in zip(exported, rows):
+                self.assertEqual(int(actual["label"]), label)
+                self.assertEqual(int(actual["prediction"]), label)
+                self.assertEqual(int(float(actual["decision_score"]) > 0), label)
 
 
 if __name__ == "__main__":
