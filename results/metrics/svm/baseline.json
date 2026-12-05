@@ -1,0 +1,133 @@
+{
+  "mode": "validation",
+  "data_dir": "data/processed",
+  "verified_fingerprints": {
+    "train": [
+      "sample_ids_sha256",
+      "sample_id_labels_sha256"
+    ],
+    "validation": [
+      "sample_ids_sha256",
+      "sample_id_labels_sha256"
+    ]
+  },
+  "training": {
+    "rows": 70000,
+    "class_counts": {
+      "0": 35000,
+      "1": 35000
+    },
+    "sample_ids_sha256": "b9807bfc70a21e83128f2b898beaab7126d028121ea8b867dd102831d1007739",
+    "sample_id_labels_sha256": "83b7d80a3b39deb8c80c847d596eb86be5609db39a5785f6cbc15ae88add9ab9",
+    "accuracy": 0.7921857142857143,
+    "precision": 0.80147990920079,
+    "recall": 0.7767714285714286,
+    "f1": 0.7889322557711003,
+    "confusion_matrix": [
+      [
+        28266,
+        6734
+      ],
+      [
+        7813,
+        27187
+      ]
+    ],
+    "prediction_seconds": 0.0012739589999999357
+  },
+  "validation": {
+    "rows": 15000,
+    "class_counts": {
+      "0": 7500,
+      "1": 7500
+    },
+    "sample_ids_sha256": "d96688a89219533429a0f244fd69977b597a05f5eede8fb0d5138ebb74bfd128",
+    "sample_id_labels_sha256": "4fa13739a97a5cf7241a7fc9b31e95bfdd5a3e67c9a865c94e6880c7df83da4e",
+    "accuracy": 0.6633333333333333,
+    "precision": 0.6681306615426846,
+    "recall": 0.6490666666666667,
+    "f1": 0.6584607060733126,
+    "confusion_matrix": [
+      [
+        5082,
+        2418
+      ],
+      [
+        2632,
+        4868
+      ]
+    ],
+    "prediction_seconds": 0.00024799999999980393
+  },
+  "training_minus_validation": {
+    "accuracy": 0.12885238095238094,
+    "precision": 0.1333492476581054,
+    "recall": 0.12770476190476188,
+    "f1": 0.13047154969778763
+  },
+  "tfidf": {
+    "parameters": {
+      "analyzer": "word",
+      "binary": false,
+      "decode_error": "strict",
+      "dtype": "float64",
+      "encoding": "utf-8",
+      "input": "content",
+      "lowercase": true,
+      "max_df": 1.0,
+      "max_features": 50000,
+      "min_df": 2,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "norm": "l2",
+      "preprocessor": null,
+      "smooth_idf": true,
+      "stop_words": null,
+      "strip_accents": null,
+      "sublinear_tf": false,
+      "token_pattern": "(?u)\\b\\w\\w+\\b",
+      "tokenizer": null,
+      "use_idf": true,
+      "vocabulary": null
+    },
+    "features": 19441,
+    "training_nonzero": 669284,
+    "validation_nonzero": 140998,
+    "fit_seconds": 0.23123970900000002,
+    "training_transform_seconds": 0.22524708300000018,
+    "validation_transform_seconds": 0.04781979200000008
+  },
+  "classifier": {
+    "parameters": {
+      "C": 1.0,
+      "class_weight": null,
+      "dual": true,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "loss": "squared_hinge",
+      "max_iter": 10000,
+      "multi_class": "ovr",
+      "penalty": "l2",
+      "random_state": 522,
+      "tol": 0.0001,
+      "verbose": 0
+    },
+    "fit_seconds": 0.13014400000000004,
+    "iterations": 54,
+    "converged": true,
+    "convergence_warnings": []
+  },
+  "elapsed_seconds": 0.9547633329999999,
+  "environment": {
+    "python": "3.9.6",
+    "scikit_learn": "1.6.1",
+    "operating_system": "macOS-26.6-arm64-arm-64bit",
+    "architecture": "arm64"
+  },
+  "git": {
+    "commit": "0d1d0cf48dd7a197b2156401a49f7efa88544f7f",
+    "dirty": true
+  }
+}
