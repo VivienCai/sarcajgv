@@ -49,6 +49,7 @@
             "sample_id_labels_sha256": "74d0a3bb974cb6da8efdbd51aa9f726683a83a10e7d2771427ad7667f123b923"
         }
     },
+    "validation_f1": 0.6707821721728512,
     "training": {
         "accuracy": 0.7507142857142857,
         "classification_report": {
@@ -107,18 +108,32 @@
                 "f1-score": 0.665202961878702,
                 "support": 15000.0
             }
-        }
+        },
+        "confusion_matrix": [
+            [
+                5138,
+                2362
+            ],
+            [
+                2658,
+                4842
+            ]
+        ]
     },
     "timing": {
-        "tfidf_fit_seconds": 0.5543005466461182,
-        "training_seconds": 2.440680503845215
+        "tfidf_fit_seconds": 0.4235992431640625,
+        "training_seconds": 2.4847373962402344
     },
     "environment": {
         "python": "3.12.10",
-        "sklearn": "1.7.2"
+        "sklearn": "1.7.2",
+        "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+        "machine": "AMD64",
+        "logical_cpu_cores": 20,
+        "n_jobs": -1
     },
     "git": {
-        "commit": "932b9542c7f0f3b7494c69e4b7aa59f20b7dac35",
+        "commit": "91e1ed3b9081210eaed51d2c90d0e16ada3ac3dd",
         "dirty": true
     },
     "validation_trials": [
