@@ -1,0 +1,122 @@
+{
+  "selected_hyperparameters": {
+    "n_estimators": 200,
+    "min_samples_leaf": 3,
+    "max_features": "sqrt",
+    "max_depth": 300,
+    "criterion": "gini"
+  },
+  "best_validation_f1": 0.6707821721728512,
+  "validation_trials": [
+    {
+      "trial": 1,
+      "hyperparameters": {
+        "n_estimators": 200,
+        "min_samples_leaf": 2,
+        "max_features": 0.02,
+        "max_depth": 300,
+        "criterion": "gini"
+      },
+      "validation_f1": 0.6666206038830926
+    },
+    {
+      "trial": 2,
+      "hyperparameters": {
+        "n_estimators": 300,
+        "min_samples_leaf": 2,
+        "max_features": 0.03,
+        "max_depth": 300,
+        "criterion": "gini"
+      },
+      "validation_f1": 0.662823006390664
+    },
+    {
+      "trial": 3,
+      "hyperparameters": {
+        "n_estimators": 100,
+        "min_samples_leaf": 2,
+        "max_features": "sqrt",
+        "max_depth": 200,
+        "criterion": "gini"
+      },
+      "validation_f1": 0.6627218934911243
+    },
+    {
+      "trial": 4,
+      "hyperparameters": {
+        "n_estimators": 100,
+        "min_samples_leaf": 1,
+        "max_features": 0.02,
+        "max_depth": 200,
+        "criterion": "gini"
+      },
+      "validation_f1": 0.6604985155009321
+    },
+    {
+      "trial": 5,
+      "hyperparameters": {
+        "n_estimators": 300,
+        "min_samples_leaf": 1,
+        "max_features": 0.03,
+        "max_depth": 200,
+        "criterion": "gini"
+      },
+      "validation_f1": 0.6617748857815312
+    },
+    {
+      "trial": 6,
+      "hyperparameters": {
+        "n_estimators": 200,
+        "min_samples_leaf": 3,
+        "max_features": "sqrt",
+        "max_depth": 300,
+        "criterion": "gini"
+      },
+      "validation_f1": 0.6707821721728512
+    },
+    {
+      "trial": 7,
+      "hyperparameters": {
+        "n_estimators": 200,
+        "min_samples_leaf": 2,
+        "max_features": 0.03,
+        "max_depth": 100,
+        "criterion": "gini"
+      },
+      "validation_f1": 0.6428209398305699
+    },
+    {
+      "trial": 8,
+      "hyperparameters": {
+        "n_estimators": 100,
+        "min_samples_leaf": 1,
+        "max_features": 0.02,
+        "max_depth": 300,
+        "criterion": "gini"
+      },
+      "validation_f1": 0.6591724137931034
+    },
+    {
+      "trial": 9,
+      "hyperparameters": {
+        "n_estimators": 300,
+        "min_samples_leaf": 3,
+        "max_features": 0.02,
+        "max_depth": 200,
+        "criterion": "gini"
+      },
+      "validation_f1": 0.664582030435689
+    },
+    {
+      "trial": 10,
+      "hyperparameters": {
+        "n_estimators": 200,
+        "min_samples_leaf": 2,
+        "max_features": 0.02,
+        "max_depth": 200,
+        "criterion": "gini"
+      },
+      "validation_f1": 0.663925858825169
+    }
+  ]
+}
