@@ -48,7 +48,7 @@ split_summaries = {
 }
 
 # These parameters were chosen based on randomized search results
-rf = RandomForestClassifier(n_jobs=-1, n_estimators=200, criterion='gini',min_samples_leaf=2, max_depth=300, max_features='sqrt', random_state=522)
+rf = RandomForestClassifier(n_jobs=-1, n_estimators=200, criterion='gini',min_samples_leaf=3, max_depth=300, max_features='sqrt', random_state=522)
 
 start = time.time()
 rf.fit(x_train, y_train)

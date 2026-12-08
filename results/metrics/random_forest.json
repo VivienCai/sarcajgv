@@ -9,7 +9,7 @@
         "max_leaf_nodes": null,
         "max_samples": null,
         "min_impurity_decrease": 0.0,
-        "min_samples_leaf": 2,
+        "min_samples_leaf": 3,
         "min_samples_split": 2,
         "min_weight_fraction_leaf": 0.0,
         "monotonic_cst": null,
@@ -50,75 +50,75 @@
         }
     },
     "training": {
-        "accuracy": 0.7942285714285714,
+        "accuracy": 0.7507142857142857,
         "classification_report": {
             "0": {
-                "precision": 0.7779337147792292,
-                "recall": 0.8235428571428571,
-                "f1-score": 0.8000888247376895,
+                "precision": 0.7405955253345032,
+                "recall": 0.7717428571428572,
+                "f1-score": 0.7558484441459593,
                 "support": 35000.0
             },
             "1": {
-                "precision": 0.8125531139978147,
-                "recall": 0.7649142857142858,
-                "f1-score": 0.7880143639253547,
+                "precision": 0.761721546170365,
+                "recall": 0.7296857142857143,
+                "f1-score": 0.7453595610553351,
                 "support": 35000.0
             },
-            "accuracy": 0.7942285714285714,
+            "accuracy": 0.7507142857142857,
             "macro avg": {
-                "precision": 0.795243414388522,
-                "recall": 0.7942285714285715,
-                "f1-score": 0.7940515943315221,
+                "precision": 0.7511585357524342,
+                "recall": 0.7507142857142857,
+                "f1-score": 0.7506040026006472,
                 "support": 70000.0
             },
             "weighted avg": {
-                "precision": 0.795243414388522,
-                "recall": 0.7942285714285714,
-                "f1-score": 0.7940515943315221,
+                "precision": 0.7511585357524341,
+                "recall": 0.7507142857142857,
+                "f1-score": 0.7506040026006472,
                 "support": 70000.0
             }
         }
     },
     "test": {
-        "accuracy": 0.6705333333333333,
+        "accuracy": 0.6653333333333333,
         "classification_report": {
             "0": {
-                "precision": 0.6621039290240811,
-                "recall": 0.6965333333333333,
-                "f1-score": 0.6788823911630929,
+                "precision": 0.6590559261159569,
+                "recall": 0.6850666666666667,
+                "f1-score": 0.6718096234309623,
                 "support": 7500.0
             },
             "1": {
-                "precision": 0.679887482419128,
-                "recall": 0.6445333333333333,
-                "f1-score": 0.6617385352498288,
+                "precision": 0.6721265963353692,
+                "recall": 0.6456,
+                "f1-score": 0.6585963003264418,
                 "support": 7500.0
             },
-            "accuracy": 0.6705333333333333,
+            "accuracy": 0.6653333333333333,
             "macro avg": {
-                "precision": 0.6709957057216045,
-                "recall": 0.6705333333333333,
-                "f1-score": 0.6703104632064609,
+                "precision": 0.665591261225663,
+                "recall": 0.6653333333333333,
+                "f1-score": 0.6652029618787021,
                 "support": 15000.0
             },
             "weighted avg": {
-                "precision": 0.6709957057216045,
-                "recall": 0.6705333333333333,
-                "f1-score": 0.6703104632064608,
+                "precision": 0.665591261225663,
+                "recall": 0.6653333333333333,
+                "f1-score": 0.665202961878702,
                 "support": 15000.0
             }
         }
     },
     "timing": {
-        "tfidf_fit_seconds": 0.5822629928588867,
-        "training_seconds": 3.2372519969940186
+        "tfidf_fit_seconds": 0.5543005466461182,
+        "training_seconds": 2.440680503845215
     },
     "environment": {
         "python": "3.12.10",
         "sklearn": "1.7.2"
     },
     "git": {
-        "commit": "4f55a7963c1fd4693966c57ac444ba136a6437a6",
+        "commit": "932b9542c7f0f3b7494c69e4b7aa59f20b7dac35",
         "dirty": true
     },
     "validation_trials": [
