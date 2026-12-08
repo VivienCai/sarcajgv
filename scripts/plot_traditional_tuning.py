@@ -64,7 +64,7 @@ def main():
             if log_scale:
                 out.append(f'<circle cx="{x(a):.2f}" cy="{y(b):.2f}" r="{6 if a==selected else 4}" fill="{color}"/>')
             else:
-                out.append(f'<rect x="{x(a)-9:.2f}" y="{y(b):.2f}" width="18" height="{bottom-y(b):.2f}" fill="{color}"/>')
+                out.append(f'<circle cx="{x(a):.2f}" cy="{y(b):.2f}" r="{6 if a==selected else 4}" fill="{color}"/>')
         label((left+right)/2, 316, "Regularisation C (log scale)" if log_scale else "Randomised-search trial")
     out.append('<text x="17" y="161" transform="rotate(-90 17 161)" text-anchor="middle">Validation F1 (%)</text>')
     out.append('<circle cx="445" cy="337" r="5" fill="#c44e16"/><text x="457" y="342">Selected configuration</text></g></svg>')
